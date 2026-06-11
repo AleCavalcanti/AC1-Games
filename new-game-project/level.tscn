@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bffs0yqr2jdrx"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_oi3di"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="1_vonw3"]
+[ext_resource type="Texture2D" uid="uid://chmsrprvkeasd" path="res://assets/kenney_platformer-art-deluxe/Base pack/Tiles/castleCenter.png" id="3_0b4ue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b4ue"]
+size = Vector2(1093, 67)
+
+[node name="level" type="Node2D" unique_id=1732767528]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=787632923]
+position = Vector2(272, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=460510161]
+position = Vector2(75, 108.000015)
+scale = Vector2(9.203125, 4.2968755)
+texture = ExtResource("1_oi3di")
+
+[node name="player" parent="." unique_id=91142086 instance=ExtResource("1_vonw3")]
+position = Vector2(325, 142)
+
+[node name="chão" type="StaticBody2D" parent="." unique_id=842655672]
+
+[node name="Sprite2D" type="Sprite2D" parent="chão" unique_id=331555233]
+position = Vector2(326, 225)
+scale = Vector2(15.628571, 1)
+texture = ExtResource("3_0b4ue")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chão" unique_id=646282769]
+position = Vector2(327.5, 227.5)
+shape = SubResource("RectangleShape2D_0b4ue")
